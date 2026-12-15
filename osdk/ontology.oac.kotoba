@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1439
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.servicesmanagementisco1439.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1439")
+  (:iri-base "https://itonami.cloud/ns/services-management-isco-1439#")
+
+  (class :services-management-isco-1439/ServiceEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:services-management-isco-1439/DomainGovernedArtifact])
+    (:primary-key :services-management-isco-1439/entityId)
+    (:required [:services-management-isco-1439/entityId :services-management-isco-1439/facilityName :services-management-isco-1439/contractStart :services-management-isco-1439/contractEnd :services-management-isco-1439/monthlyFee :services-management-isco-1439/isActive])
+    (:invariant "No action with severity 'high' or 'safety-critical' may be executed without a corresponding GovernanceDecision with requiresHumanSignoff=tru")
+    (:meaning "Enforces that :high and :safety-critical actions require human sign-off before execution."))
+
+  (class :services-management-isco-1439/SiteWalkthrough
+    (:extends [:kotoba/Resource])
+    (:implements [:services-management-isco-1439/DomainGovernedArtifact])
+    (:primary-key :services-management-isco-1439/entityId)
+    (:required [:services-management-isco-1439/entityId :services-management-isco-1439/walkthroughDate :services-management-isco-1439/robotId :services-management-isco-1439/checklistItemsPassed :services-management-isco-1439/checklistItemsFailed :services-management-isco-1439/evidenceCaptured])
+    (:invariant "A PracticeActor may propose actions but may not directly execute them; all execution paths must pass through a GovernanceDecision link.")
+    (:meaning "Defines the boundary between actor-proposed actions and governor-approved actions."))
+
+  (class :services-management-isco-1439/ServiceQualityFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:services-management-isco-1439/DomainGovernedArtifact])
+    (:primary-key :services-management-isco-1439/entityId)
+    (:required [:services-management-isco-1439/entityId :services-management-isco-1439/findingCategory :services-management-isco-1439/severity :services-management-isco-1439/description :services-management-isco-1439/resolved :services-management-isco-1439/resolvedAt])
+    (:invariant "Every ServiceQualityFinding must be linked to exactly one SiteWalkthrough, and every SiteWalkthrough must have evidenceCaptured=true before")
+    (:meaning "Ensures that every site walkthrough has traceable evidence linking findings to the inspection event."))
+
+  (class :services-management-isco-1439/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:services-management-isco-1439/DomainGovernedArtifact])
+    (:primary-key :services-management-isco-1439/entityId)
+    (:required [:services-management-isco-1439/entityId :services-management-isco-1439/decisionTimestamp :services-management-isco-1439/decisionOutcome :services-management-isco-1439/requiresHumanSignoff :services-management-isco-1439/rationale :services-management-isco-1439/governorVersion])
+    (:invariant "AuditLedgerEntry records are immutable (immutable=true) and each entry's payloadHash must be verifiable against the original event payload.")
+    (:meaning "Guarantees that the audit ledger is append-only and tamper-evident."))
+
+  (class :services-management-isco-1439/PracticeActor
+    (:extends [:kotoba/Resource])
+    (:implements [:services-management-isco-1439/DomainGovernedArtifact])
+    (:primary-key :services-management-isco-1439/entityId)
+    (:required [:services-management-isco-1439/entityId :services-management-isco-1439/actorName :services-management-isco-1439/actorStatus :services-management-isco-1439/lastActionTimestamp :services-management-isco-1439/totalActionsProposed :services-management-isco-1439/totalActionsApproved])
+    (:invariant "A ServiceEngagement with isActive=false must have contractEnd set, and no new SiteWalkthroughs may be created for an inactive engagement.")
+    (:meaning "Manages the lifecycle of a service engagement from contract start to end."))
+
+  (class :services-management-isco-1439/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:services-management-isco-1439/DomainGovernedArtifact])
+    (:primary-key :services-management-isco-1439/entityId)
+    (:required [:services-management-isco-1439/entityId :services-management-isco-1439/eventTimestamp :services-management-isco-1439/eventType :services-management-isco-1439/actorId :services-management-isco-1439/payloadHash :services-management-isco-1439/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable entry in the practice's audit ledger, recording state transitions and governance events for accountability."))
+
+  (relation :services-management-isco-1439/engagementWalkthroughs
+    (:from :services-management-isco-1439/ServiceEngagement)
+    (:to :services-management-isco-1439/SiteWalkthrough)
+    (:foreign-key :services-management-isco-1439/entityId))
+
+  (relation :services-management-isco-1439/walkthroughFindings
+    (:from :services-management-isco-1439/SiteWalkthrough)
+    (:to :services-management-isco-1439/ServiceQualityFinding)
+    (:foreign-key :services-management-isco-1439/entityId))
+
+  (relation :services-management-isco-1439/findingGovernanceDecisions
+    (:from :services-management-isco-1439/ServiceQualityFinding)
+    (:to :services-management-isco-1439/GovernanceDecision)
+    (:foreign-key :services-management-isco-1439/entityId))
+
+  (relation :services-management-isco-1439/actorGovernanceDecisions
+    (:from :services-management-isco-1439/PracticeActor)
+    (:to :services-management-isco-1439/GovernanceDecision)
+    (:foreign-key :services-management-isco-1439/entityId))
+
+  (relation :services-management-isco-1439/actorAuditEntries
+    (:from :services-management-isco-1439/PracticeActor)
+    (:to :services-management-isco-1439/AuditLedgerEntry)
+    (:foreign-key :services-management-isco-1439/entityId))
+
+  (action :services-management-isco-1439/propose-walkthrough
+    (:target :services-management-isco-1439/SiteWalkthrough)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new site walkthrough record for a given service engagement, dispatched by the practice actor to the site-walkthrough robot."))
+
+  (action :services-management-isco-1439/raise-quality-finding
+    (:target :services-management-isco-1439/ServiceQualityFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new service-quality finding identified during a walkthrough, with severity and category classification."))
+
+  (action :services-management-isco-1439/submit-governance-review
+    (:target :services-management-isco-1439/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a proposed action or finding for review by the Services Management Governor, triggering approval or rejection."))
+
+  (action :services-management-isco-1439/resolve-quality-finding
+    (:target :services-management-isco-1439/ServiceQualityFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a service-quality finding as resolved after remediation, recording the resolution timestamp."))
+
+  (action :services-management-isco-1439/record-audit-entry
+    (:target :services-management-isco-1439/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the practice audit ledger, capturing state transitions and governance events."))
+
+  (action :services-management-isco-1439/suspend-practice-actor
+    (:target :services-management-isco-1439/PracticeActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Suspends the practice actor's ability to propose further actions, requiring governor intervention to reactivate."))
+
+)
