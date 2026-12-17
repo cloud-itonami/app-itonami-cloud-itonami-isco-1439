@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco1439ConceptNode } from './Isco1439ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PracticeActor {
+export namespace Isco1439CrosswalkEdge {
   export type PropertyKeys =
-    | 'actorName'
-    | 'actorStatus'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastActionTimestamp'
-    | 'totalActionsApproved'
-    | 'totalActionsProposed'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
-    readonly governanceDecisions: GovernanceDecision.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1439ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorStatus'
+     *   display name: 'ConceptNodeId'
      */
-    readonly actorStatus: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace PracticeActor {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace PracticeActor {
     /**
      *   property status: active
      *
-     *   display name: 'LastActionTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly lastActionTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalActionsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalActionsApproved: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalActionsProposed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalActionsProposed: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PracticeActor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PracticeActor, PracticeActor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1439CrosswalkEdge, Isco1439CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeActor.Props = keyof PracticeActor.Props,
-  > = $Osdk.Instance<PracticeActor, OPTIONS, K>;
+    K extends keyof Isco1439CrosswalkEdge.Props = keyof Isco1439CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1439CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeActor.Props = keyof PracticeActor.Props,
+    K extends keyof Isco1439CrosswalkEdge.Props = keyof Isco1439CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PracticeActor extends $ObjectTypeDefinition {
+export interface Isco1439CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PracticeActor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1439CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PracticeActor.ObjectSet;
-    props: PracticeActor.Props;
-    linksType: PracticeActor.Links;
-    strictProps: PracticeActor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PracticeActor';
-    description: 'The autonomous actor that proposes actions within the services-management practice, operating under governor constraints.';
-    displayName: 'Practice Actor';
+    objectSet: Isco1439CrosswalkEdge.ObjectSet;
+    props: Isco1439CrosswalkEdge.Props;
+    linksType: Isco1439CrosswalkEdge.Links;
+    strictProps: Isco1439CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1439CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1439 concepts to external registries.';
+    displayName: 'ISCO-1439 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface PracticeActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      governanceDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco1439ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorName'
+       *   display name: 'CanonicalTargetId'
        */
-      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorStatus'
+       *   display name: 'ConceptNodeId'
        */
-      actorStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface PracticeActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface PracticeActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastActionTimestamp'
+       *   display name: 'MappingRelation'
        */
-      lastActionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalActionsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      totalActionsApproved: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalActionsProposed'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalActionsProposed: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PracticeActor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PracticeActor';
+    rid: 'ri.Isco1439CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PracticeActor = {
+export const Isco1439CrosswalkEdge = {
   type: 'object',
-  apiName: 'PracticeActor',
+  apiName: 'Isco1439CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PracticeActor',
+    rid: 'ri.Isco1439CrosswalkEdge',
   },
-} satisfies PracticeActor & { internalDoNotUseMetadata: { rid: string } } as PracticeActor;
+} satisfies Isco1439CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1439CrosswalkEdge;
